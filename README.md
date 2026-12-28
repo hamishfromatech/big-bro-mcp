@@ -20,7 +20,7 @@ Think of it like having a senior engineer on speed dial. Except the senior engin
 
 | Feature | Benefit |
 |---------|---------|
-| **3 Providers** | OpenAI, Anthropic, OpenRouter — pick the best tool for the job |
+| **5 Providers** | OpenAI, Anthropic, OpenRouter, Ollama, Ollama Cloud — pick the best tool for the job |
 | **2 Escalation Modes** | Ask a question OR hand off the entire task |
 | **Zero Friction** | Install, configure keys, done |
 
@@ -44,6 +44,8 @@ You only need ONE provider to work. But having options is better.
 | Anthropic | https://console.anthropic.com/settings/keys |
 | OpenAI | https://platform.openai.com/api-keys |
 | OpenRouter | https://openrouter.ai/keys |
+| Ollama Cloud | https://ollama.com/settings/keys |
+| Ollama (local) | No key needed — just run `ollama serve` |
 
 ## How To Use
 
@@ -70,12 +72,54 @@ Edit `~/.claude/settings.json`:
       "env": {
         "ANTHROPIC_API_KEY": "your-key-here",
         "OPENAI_API_KEY": "your-key-here",
-        "OPENROUTER_API_KEY": "your-key-here"
+        "OPENROUTER_API_KEY": "your-key-here",
+        "OLLAMA_API_KEY": "your-key-here"
       }
     }
   }
 }
 ```
+
+### Using Ollama
+
+**Local Ollama** needs no key — just have the server running:
+
+```bash
+ollama serve          # or the Ollama desktop app
+ollama pull llama3.2
+```
+
+Then call it with `provider: "ollama"`. By default Big Bro picks the first
+chat-capable model your server reports. To choose yourself, either pass
+`model` on the call, or set a preferred model:
+
+```bash
+OLLAMA_MODEL=llama3.2                 # in .env
+OLLAMA_HOST=http://localhost:11434    # if your server is elsewhere
+```
+
+**Ollama Cloud** runs big hosted models without downloading anything. It needs
+an `OLLAMA_API_KEY` (https://ollama.com/settings/keys):
+
+```json
+{ "question": "...", "provider": "ollama-cloud", "model": "gpt-oss:120b" }
+```
+
+Available cloud models are listed at https://ollama.com/api/tags.
+
+### Token Ceiling
+
+Every request caps output at **128,000 tokens**. Change it with:
+
+```bash
+MAX_TOKENS=128000                 # all providers
+OLLAMA_MAX_TOKENS=32000           # just the Ollama providers
+```
+
+If a response is cut off, the result carries `truncated: true` and a `warning`
+naming the ceiling to raise. Reasoning models spend part of the budget on
+internal thinking, so a low cap can return an empty `answer` — the warning is
+there to make that visible rather than looking like a successful empty reply.
 
 ## The Tools
 
@@ -105,6 +149,7 @@ Use this when the problem is too big for a simple question.
 - `task_description` — What needs to be done
 - `context` — Everything you've tried, current state, errors, constraints
 - `provider` — Which model to use (default: anthropic)
+- `model` — Specific model (optional)
 
 ---
 
@@ -119,6 +164,8 @@ Returns which providers are configured and their default models.
 | Anthropic | claude-sonnet-4-6-20250929 |
 | OpenAI | gpt-4o |
 | OpenRouter | anthropic/claude-sonnet-4-6-20250929 |
+| Ollama | `OLLAMA_MODEL`, else first chat-capable model on your server |
+| Ollama Cloud | `OLLAMA_MODEL`, else first model from https://ollama.com/api/tags |
 
 ## When To Use Big Bro
 
