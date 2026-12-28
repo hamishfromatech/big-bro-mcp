@@ -203,4 +203,31 @@ See [LICENSE](LICENSE) for full terms.
 Found this MCP server genuinely useful? I'd love to hear from you.
 
 - **Email**: [hamish@atech.industries](mailto:hamish@atech.industries)
-- **Join our free Open Source AI Builders Club on Skool**: [https://www.skool.com/open-source-ai-builders-club/about?ref=da946a67c5c646e991b96ea9ce7ad9e4](https://www.skool.com/open-source-ai-builders-club/about?ref=da946a67c5c646e991b96ea9ce7ad9e4)
+
+---
+
+## The AI Owner's Club
+
+Big Bro MCP is free — free for individuals, solo founders and businesses under USD $10M in revenue (see the license above). The **[AI Owner's Club](https://www.skool.com/open-source-ai-builders-club/about?ref=da946a67c5c646e991b96ea9ce7ad9e4)** is **$9 a month**, and it's what pays for projects like this one.
+
+**Your own AI. On your own laptop. In 48 hours. Yours to keep.**
+
+You're reading the README of an MCP server. Inside:
+
+- ✅ **MCPs 101** — build your own MCP servers, with code or no code
+- ✅ **The Builder's Vault** — actual files from builds that run: MCP server starter packs in Python **and** TypeScript, local RAG, tool-calling agents, agent skills, fine-tune configs. New drops weekly.
+- ✅ **A-Coder** — our open-source coding agent. Works like Claude Code or Codex, and it's yours
+- ✅ **Make Local AI Useful** — give your agent a terminal, a real browser and its own computer
+- ✅ **Private AI Foundations** — Ollama and Open WebUI, set up step by step, working offline
+
+Plus **[32 courses in the Classroom](https://www.skool.com/open-source-ai-builders-club/classroom)**, group call recordings, and the bits of The Be Practical Show that didn't make YouTube.
+
+Everything runs on hardware you own. No API keys. No token bills.
+
+**Stuck? Post it. We fix it together.**
+
+105 members. Rated 5.0. Still paying after 8, 15 and 20 months.
+
+### $9 a month. Leave any time. Less than one AI subscription.
+
+**[Join the AI Owner's Club →](https://www.skool.com/open-source-ai-builders-club/about?ref=da946a67c5c646e991b96ea9ce7ad9e4)**
